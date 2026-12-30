@@ -156,7 +156,6 @@ class SudokuAI(competitive_sudoku.sudokuai.SudokuAI):
         # number of empty cells.
         previous_best = None
         for depth in range(1, state.empty_cells + 1):
-            print(depth)
             _, best_move = minimax(state, depth, -math.inf, math.inf, True, previous_best, on_improve=lambda m: self.propose_move(to_move(m)))
             if best_move is not None:
                 self.propose_move(to_move(best_move))
